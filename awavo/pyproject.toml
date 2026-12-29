@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "awavo"
+version = "0.2.0"
+description = "Adaptive Wasserstein Variational Optimization (AWaVO) for constrained reinforcement learning in Gymnasium and GUARD."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{name="Yanran Wang"}]
+dependencies = [
+  "numpy>=1.24,<2",
+  "torch>=2.6",
+  "gymnasium==1.1.1",
+]
+
+
+[project.scripts]
+awavo-train = "awavo.scripts.train:main"
+awavo-eval = "awavo.scripts.eval:main"
+awavo-study = "awavo.scripts.study:main"
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.optional-dependencies]
+guard = ["mujoco==3.3.7", "gym==0.26.2", "xmltodict>=0.13", "pillow>=10"]
+test = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+filterwarnings = ["ignore:Conversion of an array with ndim > 0 to a scalar:DeprecationWarning:safe_rl_envs.envs.engine"]
