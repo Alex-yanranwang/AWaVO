@@ -1,98 +1,45 @@
-from __future__ import annotations
-
-from typing import Dict, Tuple
-
+"""Stochastic policy and adaptive slicing head."""
 import torch
-import torch.nn as nn
-import torch.nn.functional as F
-
-from awavo.algo.gswd import poly_feature_dim
-from awavo.utils.torch_utils import normalize_unit
+from torch import nn
 
 
-class ActorContinuous(nn.Module):
-    """Gaussian policy with adaptive slicing heads (theta_e, l).
-
-    theta_e parameterizes the defining function α(·, theta_e) used in A-GSWD.
-    In the paper, α can be chosen as an odd-degree homogeneous polynomial; we
-    use degree=3 by default.
-    """
-
-    def __init__(self, obs_dim: int, act_dim: int, hidden: int = 256, poly_degree: int = 3, theta_input_dim: int | None = None):
+class Actor(nn.Module):
+    def __init__(self, obs_dim, actions, continuous, hidden=128, slices=4):
         super().__init__()
-        self.act_dim = act_dim
-        self.poly_degree = poly_degree
-        theta_input_dim = act_dim if theta_input_dim is None else int(theta_input_dim)
-        theta_dim = poly_feature_dim(theta_input_dim, poly_degree)
+        self.continuous = continuous
+        self.actions = actions
+        self.slices = slices
+        self.net = nn.Sequential(nn.Linear(obs_dim, hidden), nn.Tanh(),
+                                 nn.Linear(hidden, hidden), nn.Tanh())
+        self.head = nn.Linear(hidden, actions)
+        nn.init.orthogonal_(self.head.weight, gain=.01)
+        nn.init.zeros_(self.head.bias)
+        if continuous:
+            self.log_std = nn.Parameter(torch.full((actions,), -.5))
+        self.slice_head = nn.Linear(hidden, actions * slices)
 
-        self.net = nn.Sequential(
-            nn.Linear(obs_dim, hidden), nn.ReLU(),
-            nn.Linear(hidden, hidden), nn.ReLU(),
-        )
-        self.mu = nn.Linear(hidden, act_dim)
-        self.logstd = nn.Linear(hidden, act_dim)
+    def forward(self, s):
+        return self.head(self.net(s))
 
-        self.theta_e = nn.Linear(hidden, theta_dim)
-        self.l = nn.Linear(hidden, 1)
+    def directions(self, s):
+        # Inner maximization must not change the policy trunk.
+        return self.slice_head(self.net(s).detach()).view(-1, self.slices, self.actions)
 
-    def forward(self, s: torch.Tensor) -> Dict[str, torch.Tensor]:
-        h = self.net(s)
-        mu = self.mu(h)
-        logstd = torch.clamp(self.logstd(h), -5.0, 2.0)
-        std = torch.exp(logstd)
+    def std(self):
+        return self.log_std.clamp(-3., .5).exp()
 
-        theta_e = normalize_unit(self.theta_e(h))
-        l = self.l(h)
-        return {"mu": mu, "std": std, "theta_e": theta_e, "l": l}
+    def sample(self, s, deterministic=False):
+        params = self(s)
+        if self.continuous:
+            z = params if deterministic else params + torch.randn_like(params) * self.std()
+            return z.tanh()
+        if deterministic:
+            return params.argmax(-1)
+        return torch.multinomial(params.softmax(-1), 1).squeeze(-1)
 
-    def sample(self, s: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor, Dict[str, torch.Tensor]]:
-        out = self.forward(s)
-        dist = torch.distributions.Normal(out["mu"], out["std"])
-        a = dist.rsample()
-        logp = dist.log_prob(a).sum(-1, keepdim=True)
-        return a, logp, out
-
-
-class ActorDiscrete(nn.Module):
-    """Categorical policy with adaptive slicing heads (theta_e, l).
-
-    For A-GSWD we represent actions as one-hot vectors so that the defining
-    function operates on a continuous vector space.
-    """
-
-    def __init__(self, obs_dim: int, n_actions: int, hidden: int = 256, poly_degree: int = 3, theta_input_dim: int | None = None):
-        super().__init__()
-        self.n_actions = n_actions
-        self.poly_degree = poly_degree
-        theta_input_dim = n_actions if theta_input_dim is None else int(theta_input_dim)
-        theta_dim = poly_feature_dim(theta_input_dim, poly_degree)
-
-        self.net = nn.Sequential(
-            nn.Linear(obs_dim, hidden), nn.ReLU(),
-            nn.Linear(hidden, hidden), nn.ReLU(),
-        )
-        self.logits = nn.Linear(hidden, n_actions)
-
-        self.theta_e = nn.Linear(hidden, theta_dim)
-        self.l = nn.Linear(hidden, 1)
-
-    def forward(self, s: torch.Tensor) -> Dict[str, torch.Tensor]:
-        h = self.net(s)
-        logits = self.logits(h)
-        theta_e = normalize_unit(self.theta_e(h))
-        l = self.l(h)
-        return {"logits": logits, "theta_e": theta_e, "l": l}
-
-    @torch.no_grad()
-    def act(self, s: torch.Tensor) -> int:
-        """Greedy action for environment stepping."""
-        out = self.forward(s)
-        return int(torch.argmax(out["logits"], dim=-1).item())
-
-    def sample(self, s: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor, Dict[str, torch.Tensor]]:
-        out = self.forward(s)
-        dist = torch.distributions.Categorical(logits=out["logits"])
-        a_idx = dist.sample()
-        logp = dist.log_prob(a_idx).unsqueeze(-1)
-        a_oh = F.one_hot(a_idx, num_classes=self.n_actions).float()
-        return a_oh, logp, out
+    def log_prob(self, params, actions):
+        if not self.continuous:
+            return params.log_softmax(-1).gather(-1, actions.long().unsqueeze(-1)).squeeze(-1)
+        # Same tanh Jacobian in numerator and denominator of all policy ratios.
+        raw = torch.atanh(actions.clamp(-.999999, .999999))
+        return torch.distributions.Normal(params, self.std()).log_prob(raw).sum(-1)

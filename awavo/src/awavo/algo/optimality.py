@@ -1,58 +1,23 @@
-from __future__ import annotations
-
+"""Optimality variables and empirical posterior, Sections 3-4."""
+import math
 import torch
 
 
+def active_constraint(costs, limits, tolerance):
+    """Select one violated expected constraint as in Algorithm 1."""
+    excess = costs.mean(0) - limits - tolerance
+    return int(excess.argmax()) if excess.max() > 0 else None
+
+
 @torch.no_grad()
-def optimality_likelihood(
-    r_hat: torch.Tensor,
-    g_hat: torch.Tensor,
-    *,
-    beta_r: float = 1.0,
-    beta_g: float = 1.0,
-) -> torch.Tensor:
-    """Compute an explicit optimality likelihood p(O|τ).
+def posterior_mass(log_prior, atoms, beta_r, beta_g):
+    """Bayes tilt of the behavior law by atom-averaged likelihoods.
 
-    The paper introduces binary optimality variables O = {O_r, O_{g_i}} and the
-    optimality likelihood p(O|τ). A standard instantiation (consistent with
-    probabilistic optimality in control) is:
-
-        p(O_r=1 | τ)  ∝ exp(beta_r * r_e(τ))
-        p(O_{g_i}=1 | τ) ∝ exp(-beta_g * g_{e,i}(τ))
-
-    and we combine them as:
-        p(O|τ) ∝ p(O_r|τ) * Π_i p(O_{g_i}|τ)
-
-    Args:
-        r_hat: (B,) estimated accumulated reward r_e(τ)
-        g_hat: (B, C) estimated accumulated utilities/costs g_{e,i}(τ)
-        beta_r, beta_g: temperatures
-
-    Returns:
-        p: (B,) unnormalized likelihood values (non-negative)
+    atoms [batch, actions, reward+costs, quantiles]. Approximate conditional
+    independence between heads. Centering across actions cancels on normalization.
     """
-    if r_hat.dim() != 1:
-        raise ValueError(f"r_hat must be (B,), got {tuple(r_hat.shape)}")
-    if g_hat.dim() != 2:
-        raise ValueError(f"g_hat must be (B,C), got {tuple(g_hat.shape)}")
-
-    # Stabilize exponentials by subtracting max per batch.
-    log_p_r = beta_r * r_hat
-    log_p_g = -beta_g * g_hat.sum(dim=-1)
-    log_p = log_p_r + log_p_g
-    log_p = log_p - log_p.max()
-    return torch.exp(log_p)
-
-
-@torch.no_grad()
-def optimality_weights(
-    r_hat: torch.Tensor,
-    g_hat: torch.Tensor,
-    *,
-    beta_r: float = 1.0,
-    beta_g: float = 1.0,
-    eps: float = 1e-8,
-) -> torch.Tensor:
-    """Normalized resampling weights proportional to p(O|τ)."""
-    p = optimality_likelihood(r_hat, g_hat, beta_r=beta_r, beta_g=beta_g)
-    return p / (p.sum() + eps)
+    coeff = atoms.new_full((atoms.size(-2), 1), -beta_g)
+    coeff[0] = beta_r
+    scores = (atoms - atoms.mean(dim=1, keepdim=True)) * coeff
+    log_lik = torch.logsumexp(scores, dim=-1) - math.log(atoms.size(-1))
+    return (log_prior + log_lik.sum(-1)).softmax(-1)

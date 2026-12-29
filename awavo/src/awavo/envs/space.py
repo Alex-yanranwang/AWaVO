@@ -1,13 +1,11 @@
-from __future__ import annotations
-import numpy as np
-try:
-    import gymnasium as gym
-except ImportError:  # fallback
-    import gym
+"""Supported Gymnasium action spaces."""
+import gymnasium as gym
 
-def infer_act_space(env: gym.Env):
-    if isinstance(env.action_space, gym.spaces.Discrete):
-        return "discrete", int(env.action_space.n)
-    if isinstance(env.action_space, gym.spaces.Box):
-        return "continuous", int(np.prod(env.action_space.shape))
-    raise ValueError(f"Unsupported action space: {env.action_space}")
+
+def infer_act_space(env):
+    space = env.action_space
+    if isinstance(space, gym.spaces.Discrete) and space.start == 0:
+        return "discrete", int(space.n)
+    if isinstance(space, gym.spaces.Box) and len(space.shape) == 1 and space.is_bounded():
+        return "continuous", space.shape[0]
+    raise ValueError(f"Unsupported action space: {space}")

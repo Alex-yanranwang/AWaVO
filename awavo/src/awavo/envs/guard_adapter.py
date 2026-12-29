@@ -1,55 +1,52 @@
-from __future__ import annotations
-
-from typing import Callable, Tuple
-
+"""Gymnasium adapter for intelligent-control-lab/guard at 5f62eb7."""
+import gymnasium as gym
 import numpy as np
 
-try:
-    import gymnasium as gym
-except ImportError:  # fallback
-    import gym
+
+def guard_cost(obs, action, reward, next_obs, done, info):
+    if "cost" not in info:
+        raise RuntimeError(f"GUARD step missing cost, got keys {list(info)}")
+    value = np.asarray(info["cost"], np.float32).reshape(-1)
+    if value.size != 1 or not np.isfinite(value).all():
+        raise ValueError(f"Invalid GUARD aggregate cost: {value}")
+    return value
 
 
-def make_guard_env(key: str):
-    """Create GUARD environments if GUARD is installed.
+class Guard(gym.Env):
+    def __init__(self, engine):
+        self.engine = engine
+        # Engine.obs returns float64 but declares float32. Gym 0.26 checks
+        # safe casting on contains(). Correct the declaration before reset.
+        engine.observation_space.dtype = np.dtype("float64")
+        self.observation_space = gym.spaces.Box(-np.inf, np.inf, engine.observation_space.shape)
+        self.action_space = gym.spaces.Box(engine.action_space.low, engine.action_space.high)
 
-    Expected keys:
-      - guard-walker
-      - guard-drone
+    def reset(self, *, seed=None, options=None):
+        super().reset(seed=seed)
+        if seed is not None:
+            self.engine.seed(seed % (2**32 - 1))  # reset increments this seed
+        return np.asarray(self.engine.reset(), dtype=np.float32), {}
 
-    Returns:
-        (env, cost_fn, b)
+    def step(self, action):
+        obs, reward, done, info = self.engine.step(action)
+        timeout = self.engine.steps >= self.engine.num_steps
+        return np.asarray(obs, np.float32), float(reward), bool(done and not timeout), timeout, info
 
-    The GUARD benchmark typically provides costs via the `info` dict. This adapter
-    reads either `info["cost"]` (scalar) or `info["costs"]` (vector). If neither is
-    present, it returns zero cost.
-    """
+    def close(self):
+        self.engine.close()
+
+
+def make_guard_env(key, task=None):
     try:
-        import guard_rl  # type: ignore  # noqa: F401
-    except Exception as e:
-        raise RuntimeError(
-            "GUARD is not installed or not importable. Install GUARD and ensure the "
-            "environments are registered with Gym/Gymnasium."
-        ) from e
-
-    # NOTE: The exact env IDs depend on your GUARD installation.
-    # Update these strings to match your local GUARD registry if needed.
-    if key == "guard-walker":
-        env = gym.make("GUARDWalker-v0")
-        b = np.array([1.0], dtype=np.float32)
-    elif key == "guard-drone":
-        env = gym.make("GUARDDrone-v0")
-        b = np.array([1.0], dtype=np.float32)
-    else:
-        raise ValueError(f"Unknown GUARD env key: {key}")
-
-    def cost_fn(obs, action, reward, next_obs, done, info) -> np.ndarray:
-        if isinstance(info, dict):
-            if "costs" in info and info["costs"] is not None:
-                c = np.asarray(info["costs"], dtype=np.float32).reshape(-1)
-                return c
-            if "cost" in info and info["cost"] is not None:
-                return np.array([float(info["cost"])], dtype=np.float32)
-        return np.zeros_like(b, dtype=np.float32)
-
-    return env, cost_fn, b
+        from safe_rl_envs.envs.engine import Engine
+        from safe_rl_lib.utils.safe_rl_env_config import configuration_list
+    except ImportError as err:
+        raise RuntimeError("GUARD needs the official checkout on PYTHONPATH and the "
+                           "guard extras. See README.md.") from err
+    robot, limit = {"guard-walker": ("Walker", 6.), "guard-drone": ("Drone", .5)}[key]
+    task = task or f"Goal_{robot}_8Hazards"
+    if f"_{robot}_" not in task:
+        raise ValueError(f"Task {task} does not match {robot}")
+    cfg = configuration_list(task)
+    cfg["num_steps"] = 500
+    return Guard(Engine(cfg)), guard_cost, np.array([limit], np.float32)

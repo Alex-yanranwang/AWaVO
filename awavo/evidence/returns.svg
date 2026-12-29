@@ -1,0 +1,387 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="810" viewBox="0 0 1100 810">
+<rect width="1100" height="810" fill="#f5f6f7"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#1f303f">
+<text x="35" y="46" font-size="27" font-weight="700" text-anchor="start">AWaVO  /  Held-out episode returns</text>
+<text x="35" y="76" font-size="16" font-weight="400" text-anchor="start">One dot per training seed. The vertical tick marks the mean. All returns use the original task units.</text>
+<rect x="28" y="103" width="514" height="313" fill="white" rx="9"/>
+<text x="48" y="137" font-size="20" font-weight="700" text-anchor="start">CartPole</text>
+<text x="185" y="163" font-size="12" font-weight="400" text-anchor="start">0.00</text>
+<text x="446" y="163" font-size="12" font-weight="400" text-anchor="end">200.00</text>
+<text x="516" y="163" font-size="12" font-weight="700" text-anchor="end">Mean</text>
+<text x="47" y="193" font-size="14" font-weight="700" text-anchor="start">GAE</text>
+<text x="106" y="193" font-size="14" font-weight="400" text-anchor="start">initial</text>
+<text x="517" y="193" font-size="14" font-weight="700" text-anchor="end">24.22</text>
+<path d="M186 188h260" stroke="#d7e0e1"/>
+<circle cx="218.66" cy="182" r="3.6" fill="#06786f" opacity=".67"><title>Seed 0, 25.125</title></circle>
+<circle cx="216.47" cy="185" r="3.6" fill="#06786f" opacity=".67"><title>Seed 1, 23.438</title></circle>
+<circle cx="216.47" cy="188" r="3.6" fill="#06786f" opacity=".67"><title>Seed 2, 23.438</title></circle>
+<circle cx="218.66" cy="191" r="3.6" fill="#06786f" opacity=".67"><title>Seed 3, 25.125</title></circle>
+<circle cx="218.66" cy="194" r="3.6" fill="#06786f" opacity=".67"><title>Seed 4, 25.125</title></circle>
+<circle cx="218.66" cy="182" r="3.6" fill="#06786f" opacity=".67"><title>Seed 5, 25.125</title></circle>
+<circle cx="216.47" cy="185" r="3.6" fill="#06786f" opacity=".67"><title>Seed 6, 23.438</title></circle>
+<circle cx="216.47" cy="188" r="3.6" fill="#06786f" opacity=".67"><title>Seed 7, 23.438</title></circle>
+<circle cx="217.24" cy="191" r="3.6" fill="#06786f" opacity=".67"><title>Seed 8, 24.031</title></circle>
+<circle cx="217.08" cy="194" r="3.6" fill="#06786f" opacity=".67"><title>Seed 9, 23.906</title></circle>
+<path d="M217.48 177v22" stroke="#132e3b" stroke-width="2.3"/>
+<text x="47" y="227" font-size="14" font-weight="700" text-anchor="start"></text>
+<text x="106" y="227" font-size="14" font-weight="400" text-anchor="start">final</text>
+<text x="517" y="227" font-size="14" font-weight="700" text-anchor="end">186.49</text>
+<path d="M186 222h260" stroke="#d7e0e1"/>
+<circle cx="360.32" cy="216" r="3.6" fill="#06786f" opacity=".67"><title>Seed 0, 134.094</title></circle>
+<circle cx="363.65" cy="219" r="3.6" fill="#06786f" opacity=".67"><title>Seed 1, 136.656</title></circle>
+<circle cx="446.00" cy="222" r="3.6" fill="#06786f" opacity=".67"><title>Seed 2, 200.000</title></circle>
+<circle cx="446.00" cy="225" r="3.6" fill="#06786f" opacity=".67"><title>Seed 3, 200.000</title></circle>
+<circle cx="446.00" cy="228" r="3.6" fill="#06786f" opacity=".67"><title>Seed 4, 200.000</title></circle>
+<circle cx="446.00" cy="216" r="3.6" fill="#06786f" opacity=".67"><title>Seed 5, 200.000</title></circle>
+<circle cx="438.44" cy="219" r="3.6" fill="#06786f" opacity=".67"><title>Seed 6, 194.188</title></circle>
+<circle cx="446.00" cy="222" r="3.6" fill="#06786f" opacity=".67"><title>Seed 7, 200.000</title></circle>
+<circle cx="446.00" cy="225" r="3.6" fill="#06786f" opacity=".67"><title>Seed 8, 200.000</title></circle>
+<circle cx="446.00" cy="228" r="3.6" fill="#06786f" opacity=".67"><title>Seed 9, 200.000</title></circle>
+<path d="M428.44 211v22" stroke="#132e3b" stroke-width="2.3"/>
+<text x="47" y="261" font-size="14" font-weight="700" text-anchor="start"></text>
+<text x="106" y="261" font-size="14" font-weight="400" text-anchor="start">selected</text>
+<text x="517" y="261" font-size="14" font-weight="700" text-anchor="end">174.34</text>
+<path d="M186 256h260" stroke="#d7e0e1"/>
+<circle cx="352.12" cy="250" r="3.6" fill="#06786f" opacity=".67"><title>Seed 0, 127.781</title></circle>
+<circle cx="351.26" cy="253" r="3.6" fill="#06786f" opacity=".67"><title>Seed 1, 127.125</title></circle>
+<circle cx="446.00" cy="256" r="3.6" fill="#06786f" opacity=".67"><title>Seed 2, 200.000</title></circle>
+<circle cx="446.00" cy="259" r="3.6" fill="#06786f" opacity=".67"><title>Seed 3, 200.000</title></circle>
+<circle cx="434.99" cy="262" r="3.6" fill="#06786f" opacity=".67"><title>Seed 4, 191.531</title></circle>
+<circle cx="438.44" cy="250" r="3.6" fill="#06786f" opacity=".67"><title>Seed 5, 194.188</title></circle>
+<circle cx="446.00" cy="253" r="3.6" fill="#06786f" opacity=".67"><title>Seed 6, 200.000</title></circle>
+<circle cx="319.57" cy="256" r="3.6" fill="#06786f" opacity=".67"><title>Seed 7, 102.750</title></circle>
+<circle cx="446.00" cy="259" r="3.6" fill="#06786f" opacity=".67"><title>Seed 8, 200.000</title></circle>
+<circle cx="446.00" cy="262" r="3.6" fill="#06786f" opacity=".67"><title>Seed 9, 200.000</title></circle>
+<path d="M412.64 245v22" stroke="#132e3b" stroke-width="2.3"/>
+<text x="47" y="306" font-size="14" font-weight="700" text-anchor="start">Direct</text>
+<text x="106" y="306" font-size="14" font-weight="400" text-anchor="start">initial</text>
+<text x="517" y="306" font-size="14" font-weight="700" text-anchor="end">22.12</text>
+<path d="M186 301h260" stroke="#d7e0e1"/>
+<circle cx="215.53" cy="295" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 0, 22.719</title></circle>
+<circle cx="212.85" cy="298" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 1, 20.656</title></circle>
+<circle cx="213.87" cy="301" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 2, 21.438</title></circle>
+<circle cx="212.85" cy="304" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 3, 20.656</title></circle>
+<circle cx="212.85" cy="307" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 4, 20.656</title></circle>
+<circle cx="216.18" cy="295" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 5, 23.219</title></circle>
+<circle cx="212.85" cy="298" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 6, 20.656</title></circle>
+<circle cx="214.97" cy="301" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 7, 22.281</title></circle>
+<circle cx="220.08" cy="304" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 8, 26.219</title></circle>
+<circle cx="215.53" cy="307" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 9, 22.719</title></circle>
+<path d="M214.76 290v22" stroke="#132e3b" stroke-width="2.3"/>
+<text x="47" y="340" font-size="14" font-weight="700" text-anchor="start"></text>
+<text x="106" y="340" font-size="14" font-weight="400" text-anchor="start">final</text>
+<text x="517" y="340" font-size="14" font-weight="700" text-anchor="end">100.49</text>
+<path d="M186 335h260" stroke="#d7e0e1"/>
+<circle cx="348.87" cy="329" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 0, 125.281</title></circle>
+<circle cx="381.65" cy="332" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 1, 150.500</title></circle>
+<circle cx="413.18" cy="335" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 2, 174.750</title></circle>
+<circle cx="200.30" cy="338" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 3, 11.000</title></circle>
+<circle cx="281.75" cy="341" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 4, 73.656</title></circle>
+<circle cx="346.14" cy="329" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 5, 123.188</title></circle>
+<circle cx="252.99" cy="332" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 6, 51.531</title></circle>
+<circle cx="380.02" cy="335" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 7, 149.250</title></circle>
+<circle cx="256.77" cy="338" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 8, 54.438</title></circle>
+<circle cx="304.75" cy="341" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 9, 91.344</title></circle>
+<path d="M316.64 324v22" stroke="#132e3b" stroke-width="2.3"/>
+<text x="47" y="374" font-size="14" font-weight="700" text-anchor="start"></text>
+<text x="106" y="374" font-size="14" font-weight="400" text-anchor="start">selected</text>
+<text x="517" y="374" font-size="14" font-weight="700" text-anchor="end">109.49</text>
+<path d="M186 369h260" stroke="#d7e0e1"/>
+<circle cx="359.06" cy="363" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 0, 133.125</title></circle>
+<circle cx="369.54" cy="366" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 1, 141.188</title></circle>
+<circle cx="352.81" cy="369" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 2, 128.312</title></circle>
+<circle cx="427.39" cy="372" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 3, 185.688</title></circle>
+<circle cx="241.37" cy="375" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 4, 42.594</title></circle>
+<circle cx="239.06" cy="363" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 5, 40.812</title></circle>
+<circle cx="320.88" cy="366" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 6, 103.750</title></circle>
+<circle cx="341.07" cy="369" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 7, 119.281</title></circle>
+<circle cx="290.49" cy="372" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 8, 80.375</title></circle>
+<circle cx="341.68" cy="375" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 9, 119.750</title></circle>
+<path d="M328.33 358v22" stroke="#132e3b" stroke-width="2.3"/>
+<rect x="558" y="103" width="514" height="313" fill="white" rx="9"/>
+<text x="578" y="137" font-size="20" font-weight="700" text-anchor="start">Acrobot</text>
+<text x="715" y="163" font-size="12" font-weight="400" text-anchor="start">0.00</text>
+<text x="976" y="163" font-size="12" font-weight="400" text-anchor="end">130.16</text>
+<text x="1046" y="163" font-size="12" font-weight="700" text-anchor="end">Mean</text>
+<text x="577" y="193" font-size="14" font-weight="700" text-anchor="start">GAE</text>
+<text x="636" y="193" font-size="14" font-weight="400" text-anchor="start">initial</text>
+<text x="1047" y="193" font-size="14" font-weight="700" text-anchor="end">0.10</text>
+<path d="M716 188h260" stroke="#d7e0e1"/>
+<circle cx="716.25" cy="182" r="3.6" fill="#06786f" opacity=".67"><title>Seed 0, 0.125</title></circle>
+<circle cx="716.00" cy="185" r="3.6" fill="#06786f" opacity=".67"><title>Seed 1, 0.000</title></circle>
+<circle cx="716.00" cy="188" r="3.6" fill="#06786f" opacity=".67"><title>Seed 2, 0.000</title></circle>
+<circle cx="716.31" cy="191" r="3.6" fill="#06786f" opacity=".67"><title>Seed 3, 0.156</title></circle>
+<circle cx="716.25" cy="194" r="3.6" fill="#06786f" opacity=".67"><title>Seed 4, 0.125</title></circle>
+<circle cx="716.00" cy="182" r="3.6" fill="#06786f" opacity=".67"><title>Seed 5, 0.000</title></circle>
+<circle cx="716.37" cy="185" r="3.6" fill="#06786f" opacity=".67"><title>Seed 6, 0.188</title></circle>
+<circle cx="716.25" cy="188" r="3.6" fill="#06786f" opacity=".67"><title>Seed 7, 0.125</title></circle>
+<circle cx="716.25" cy="191" r="3.6" fill="#06786f" opacity=".67"><title>Seed 8, 0.125</title></circle>
+<circle cx="716.31" cy="194" r="3.6" fill="#06786f" opacity=".67"><title>Seed 9, 0.156</title></circle>
+<path d="M716.20 177v22" stroke="#132e3b" stroke-width="2.3"/>
+<text x="577" y="227" font-size="14" font-weight="700" text-anchor="start"></text>
+<text x="636" y="227" font-size="14" font-weight="400" text-anchor="start">final</text>
+<text x="1047" y="227" font-size="14" font-weight="700" text-anchor="end">67.44</text>
+<path d="M716 222h260" stroke="#d7e0e1"/>
+<circle cx="716.00" cy="216" r="3.6" fill="#06786f" opacity=".67"><title>Seed 0, 0.000</title></circle>
+<circle cx="884.17" cy="219" r="3.6" fill="#06786f" opacity=".67"><title>Seed 1, 84.188</title></circle>
+<circle cx="838.73" cy="222" r="3.6" fill="#06786f" opacity=".67"><title>Seed 2, 61.438</title></circle>
+<circle cx="924.19" cy="225" r="3.6" fill="#06786f" opacity=".67"><title>Seed 3, 104.219</title></circle>
+<circle cx="852.65" cy="228" r="3.6" fill="#06786f" opacity=".67"><title>Seed 4, 68.406</title></circle>
+<circle cx="733.73" cy="216" r="3.6" fill="#06786f" opacity=".67"><title>Seed 5, 8.875</title></circle>
+<circle cx="912.76" cy="219" r="3.6" fill="#06786f" opacity=".67"><title>Seed 6, 98.500</title></circle>
+<circle cx="910.70" cy="222" r="3.6" fill="#06786f" opacity=".67"><title>Seed 7, 97.469</title></circle>
+<circle cx="855.58" cy="225" r="3.6" fill="#06786f" opacity=".67"><title>Seed 8, 69.875</title></circle>
+<circle cx="878.74" cy="228" r="3.6" fill="#06786f" opacity=".67"><title>Seed 9, 81.469</title></circle>
+<path d="M850.73 211v22" stroke="#132e3b" stroke-width="2.3"/>
+<text x="577" y="261" font-size="14" font-weight="700" text-anchor="start"></text>
+<text x="636" y="261" font-size="14" font-weight="400" text-anchor="start">selected</text>
+<text x="1047" y="261" font-size="14" font-weight="700" text-anchor="end">87.83</text>
+<path d="M716 256h260" stroke="#d7e0e1"/>
+<circle cx="915.70" cy="250" r="3.6" fill="#06786f" opacity=".67"><title>Seed 0, 99.969</title></circle>
+<circle cx="926.06" cy="253" r="3.6" fill="#06786f" opacity=".67"><title>Seed 1, 105.156</title></circle>
+<circle cx="918.57" cy="256" r="3.6" fill="#06786f" opacity=".67"><title>Seed 2, 101.406</title></circle>
+<circle cx="929.68" cy="259" r="3.6" fill="#06786f" opacity=".67"><title>Seed 3, 106.969</title></circle>
+<circle cx="933.11" cy="262" r="3.6" fill="#06786f" opacity=".67"><title>Seed 4, 108.688</title></circle>
+<circle cx="751.27" cy="250" r="3.6" fill="#06786f" opacity=".67"><title>Seed 5, 17.656</title></circle>
+<circle cx="939.48" cy="253" r="3.6" fill="#06786f" opacity=".67"><title>Seed 6, 111.875</title></circle>
+<circle cx="976.00" cy="256" r="3.6" fill="#06786f" opacity=".67"><title>Seed 7, 130.156</title></circle>
+<circle cx="722.99" cy="259" r="3.6" fill="#06786f" opacity=".67"><title>Seed 8, 3.500</title></circle>
+<circle cx="901.53" cy="262" r="3.6" fill="#06786f" opacity=".67"><title>Seed 9, 92.875</title></circle>
+<path d="M891.44 245v22" stroke="#132e3b" stroke-width="2.3"/>
+<text x="577" y="306" font-size="14" font-weight="700" text-anchor="start">Direct</text>
+<text x="636" y="306" font-size="14" font-weight="400" text-anchor="start">initial</text>
+<text x="1047" y="306" font-size="14" font-weight="700" text-anchor="end">0.18</text>
+<path d="M716 301h260" stroke="#d7e0e1"/>
+<circle cx="717.06" cy="295" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 0, 0.531</title></circle>
+<circle cx="716.19" cy="298" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 1, 0.094</title></circle>
+<circle cx="716.19" cy="301" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 2, 0.094</title></circle>
+<circle cx="716.50" cy="304" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 3, 0.250</title></circle>
+<circle cx="716.50" cy="307" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 4, 0.250</title></circle>
+<circle cx="716.00" cy="295" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 5, 0.000</title></circle>
+<circle cx="716.06" cy="298" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 6, 0.031</title></circle>
+<circle cx="716.19" cy="301" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 7, 0.094</title></circle>
+<circle cx="716.06" cy="304" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 8, 0.031</title></circle>
+<circle cx="716.81" cy="307" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 9, 0.406</title></circle>
+<path d="M716.36 290v22" stroke="#132e3b" stroke-width="2.3"/>
+<text x="577" y="340" font-size="14" font-weight="700" text-anchor="start"></text>
+<text x="636" y="340" font-size="14" font-weight="400" text-anchor="start">final</text>
+<text x="1047" y="340" font-size="14" font-weight="700" text-anchor="end">12.29</text>
+<path d="M716 335h260" stroke="#d7e0e1"/>
+<circle cx="716.00" cy="329" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 0, 0.000</title></circle>
+<circle cx="716.87" cy="332" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 1, 0.438</title></circle>
+<circle cx="716.00" cy="335" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 2, 0.000</title></circle>
+<circle cx="716.00" cy="338" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 3, 0.000</title></circle>
+<circle cx="960.71" cy="341" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 4, 122.500</title></circle>
+<circle cx="716.00" cy="329" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 5, 0.000</title></circle>
+<circle cx="716.00" cy="332" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 6, 0.000</title></circle>
+<circle cx="716.00" cy="335" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 7, 0.000</title></circle>
+<circle cx="716.00" cy="338" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 8, 0.000</title></circle>
+<circle cx="716.00" cy="341" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 9, 0.000</title></circle>
+<path d="M740.56 324v22" stroke="#132e3b" stroke-width="2.3"/>
+<text x="577" y="374" font-size="14" font-weight="700" text-anchor="start"></text>
+<text x="636" y="374" font-size="14" font-weight="400" text-anchor="start">selected</text>
+<text x="1047" y="374" font-size="14" font-weight="700" text-anchor="end">13.24</text>
+<path d="M716 369h260" stroke="#d7e0e1"/>
+<circle cx="716.00" cy="363" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 0, 0.000</title></circle>
+<circle cx="722.12" cy="366" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 1, 3.062</title></circle>
+<circle cx="716.00" cy="369" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 2, 0.000</title></circle>
+<circle cx="716.44" cy="372" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 3, 0.219</title></circle>
+<circle cx="969.13" cy="375" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 4, 126.719</title></circle>
+<circle cx="716.00" cy="363" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 5, 0.000</title></circle>
+<circle cx="717.62" cy="366" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 6, 0.812</title></circle>
+<circle cx="716.37" cy="369" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 7, 0.188</title></circle>
+<circle cx="718.87" cy="372" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 8, 1.438</title></circle>
+<circle cx="716.00" cy="375" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 9, 0.000</title></circle>
+<path d="M742.46 358v22" stroke="#132e3b" stroke-width="2.3"/>
+<rect x="28" y="432" width="514" height="313" fill="white" rx="9"/>
+<text x="48" y="466" font-size="20" font-weight="700" text-anchor="start">Walker</text>
+<text x="185" y="492" font-size="12" font-weight="400" text-anchor="start">-0.69</text>
+<text x="446" y="492" font-size="12" font-weight="400" text-anchor="end">0.72</text>
+<text x="516" y="492" font-size="12" font-weight="700" text-anchor="end">Mean</text>
+<text x="47" y="522" font-size="14" font-weight="700" text-anchor="start">GAE</text>
+<text x="106" y="522" font-size="14" font-weight="400" text-anchor="start">initial</text>
+<text x="517" y="522" font-size="14" font-weight="700" text-anchor="end">0.41</text>
+<path d="M186 517h260" stroke="#d7e0e1"/>
+<circle cx="446.00" cy="511" r="3.6" fill="#06786f" opacity=".67"><title>Seed 0, 0.723</title></circle>
+<circle cx="399.73" cy="514" r="3.6" fill="#06786f" opacity=".67"><title>Seed 1, 0.472</title></circle>
+<circle cx="386.19" cy="517" r="3.6" fill="#06786f" opacity=".67"><title>Seed 2, 0.398</title></circle>
+<circle cx="381.77" cy="520" r="3.6" fill="#06786f" opacity=".67"><title>Seed 3, 0.374</title></circle>
+<circle cx="403.77" cy="523" r="3.6" fill="#06786f" opacity=".67"><title>Seed 4, 0.494</title></circle>
+<circle cx="366.25" cy="511" r="3.6" fill="#06786f" opacity=".67"><title>Seed 5, 0.289</title></circle>
+<circle cx="363.83" cy="514" r="3.6" fill="#06786f" opacity=".67"><title>Seed 6, 0.276</title></circle>
+<circle cx="396.60" cy="517" r="3.6" fill="#06786f" opacity=".67"><title>Seed 7, 0.455</title></circle>
+<circle cx="348.75" cy="520" r="3.6" fill="#06786f" opacity=".67"><title>Seed 8, 0.194</title></circle>
+<circle cx="392.84" cy="523" r="3.6" fill="#06786f" opacity=".67"><title>Seed 9, 0.434</title></circle>
+<path d="M388.57 506v22" stroke="#132e3b" stroke-width="2.3"/>
+<text x="47" y="556" font-size="14" font-weight="700" text-anchor="start"></text>
+<text x="106" y="556" font-size="14" font-weight="400" text-anchor="start">final</text>
+<text x="517" y="556" font-size="14" font-weight="700" text-anchor="end">-0.07</text>
+<path d="M186 551h260" stroke="#d7e0e1"/>
+<circle cx="290.86" cy="545" r="3.6" fill="#06786f" opacity=".67"><title>Seed 0, -0.121</title></circle>
+<circle cx="378.74" cy="548" r="3.6" fill="#06786f" opacity=".67"><title>Seed 1, 0.357</title></circle>
+<circle cx="335.60" cy="551" r="3.6" fill="#06786f" opacity=".67"><title>Seed 2, 0.123</title></circle>
+<circle cx="308.28" cy="554" r="3.6" fill="#06786f" opacity=".67"><title>Seed 3, -0.026</title></circle>
+<circle cx="229.67" cy="557" r="3.6" fill="#06786f" opacity=".67"><title>Seed 4, -0.453</title></circle>
+<circle cx="315.07" cy="545" r="3.6" fill="#06786f" opacity=".67"><title>Seed 5, 0.011</title></circle>
+<circle cx="317.27" cy="548" r="3.6" fill="#06786f" opacity=".67"><title>Seed 6, 0.023</title></circle>
+<circle cx="314.99" cy="551" r="3.6" fill="#06786f" opacity=".67"><title>Seed 7, 0.011</title></circle>
+<circle cx="237.97" cy="554" r="3.6" fill="#06786f" opacity=".67"><title>Seed 8, -0.408</title></circle>
+<circle cx="280.68" cy="557" r="3.6" fill="#06786f" opacity=".67"><title>Seed 9, -0.176</title></circle>
+<path d="M300.91 540v22" stroke="#132e3b" stroke-width="2.3"/>
+<text x="47" y="590" font-size="14" font-weight="700" text-anchor="start"></text>
+<text x="106" y="590" font-size="14" font-weight="400" text-anchor="start">selected</text>
+<text x="517" y="590" font-size="14" font-weight="700" text-anchor="end">0.09</text>
+<path d="M186 585h260" stroke="#d7e0e1"/>
+<circle cx="273.52" cy="579" r="3.6" fill="#06786f" opacity=".67"><title>Seed 0, -0.215</title></circle>
+<circle cx="378.74" cy="582" r="3.6" fill="#06786f" opacity=".67"><title>Seed 1, 0.357</title></circle>
+<circle cx="335.83" cy="585" r="3.6" fill="#06786f" opacity=".67"><title>Seed 2, 0.124</title></circle>
+<circle cx="300.00" cy="588" r="3.6" fill="#06786f" opacity=".67"><title>Seed 3, -0.071</title></circle>
+<circle cx="338.28" cy="591" r="3.6" fill="#06786f" opacity=".67"><title>Seed 4, 0.137</title></circle>
+<circle cx="315.07" cy="579" r="3.6" fill="#06786f" opacity=".67"><title>Seed 5, 0.011</title></circle>
+<circle cx="317.27" cy="582" r="3.6" fill="#06786f" opacity=".67"><title>Seed 6, 0.023</title></circle>
+<circle cx="314.99" cy="585" r="3.6" fill="#06786f" opacity=".67"><title>Seed 7, 0.011</title></circle>
+<circle cx="334.85" cy="588" r="3.6" fill="#06786f" opacity=".67"><title>Seed 8, 0.119</title></circle>
+<circle cx="393.25" cy="591" r="3.6" fill="#06786f" opacity=".67"><title>Seed 9, 0.436</title></circle>
+<path d="M330.18 574v22" stroke="#132e3b" stroke-width="2.3"/>
+<text x="47" y="635" font-size="14" font-weight="700" text-anchor="start">Direct</text>
+<text x="106" y="635" font-size="14" font-weight="400" text-anchor="start">initial</text>
+<text x="517" y="635" font-size="14" font-weight="700" text-anchor="end">-0.22</text>
+<path d="M186 630h260" stroke="#d7e0e1"/>
+<circle cx="292.19" cy="624" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 0, -0.113</title></circle>
+<circle cx="272.21" cy="627" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 1, -0.222</title></circle>
+<circle cx="317.59" cy="630" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 2, 0.025</title></circle>
+<circle cx="276.53" cy="633" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 3, -0.199</title></circle>
+<circle cx="258.35" cy="636" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 4, -0.297</title></circle>
+<circle cx="270.64" cy="624" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 5, -0.231</title></circle>
+<circle cx="242.02" cy="627" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 6, -0.386</title></circle>
+<circle cx="282.08" cy="630" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 7, -0.168</title></circle>
+<circle cx="256.15" cy="633" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 8, -0.309</title></circle>
+<circle cx="249.91" cy="636" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 9, -0.343</title></circle>
+<path d="M271.77 619v22" stroke="#132e3b" stroke-width="2.3"/>
+<text x="47" y="669" font-size="14" font-weight="700" text-anchor="start"></text>
+<text x="106" y="669" font-size="14" font-weight="400" text-anchor="start">final</text>
+<text x="517" y="669" font-size="14" font-weight="700" text-anchor="end">-0.29</text>
+<path d="M186 664h260" stroke="#d7e0e1"/>
+<circle cx="267.17" cy="658" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 0, -0.249</title></circle>
+<circle cx="285.11" cy="661" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 1, -0.152</title></circle>
+<circle cx="246.59" cy="664" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 2, -0.361</title></circle>
+<circle cx="186.00" cy="667" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 3, -0.691</title></circle>
+<circle cx="246.76" cy="670" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 4, -0.360</title></circle>
+<circle cx="214.20" cy="658" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 5, -0.538</title></circle>
+<circle cx="254.15" cy="661" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 6, -0.320</title></circle>
+<circle cx="297.60" cy="664" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 7, -0.084</title></circle>
+<circle cx="298.25" cy="667" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 8, -0.080</title></circle>
+<circle cx="299.21" cy="670" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 9, -0.075</title></circle>
+<path d="M259.51 653v22" stroke="#132e3b" stroke-width="2.3"/>
+<text x="47" y="703" font-size="14" font-weight="700" text-anchor="start"></text>
+<text x="106" y="703" font-size="14" font-weight="400" text-anchor="start">selected</text>
+<text x="517" y="703" font-size="14" font-weight="700" text-anchor="end">-0.26</text>
+<path d="M186 698h260" stroke="#d7e0e1"/>
+<circle cx="267.17" cy="692" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 0, -0.249</title></circle>
+<circle cx="260.50" cy="695" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 1, -0.286</title></circle>
+<circle cx="236.40" cy="698" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 2, -0.417</title></circle>
+<circle cx="268.75" cy="701" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 3, -0.241</title></circle>
+<circle cx="259.68" cy="704" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 4, -0.290</title></circle>
+<circle cx="226.64" cy="692" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 5, -0.470</title></circle>
+<circle cx="242.71" cy="695" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 6, -0.382</title></circle>
+<circle cx="312.62" cy="698" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 7, -0.002</title></circle>
+<circle cx="286.96" cy="701" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 8, -0.142</title></circle>
+<circle cx="294.69" cy="704" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 9, -0.100</title></circle>
+<path d="M265.61 687v22" stroke="#132e3b" stroke-width="2.3"/>
+<rect x="558" y="432" width="514" height="313" fill="white" rx="9"/>
+<text x="578" y="466" font-size="20" font-weight="700" text-anchor="start">Drone</text>
+<text x="715" y="492" font-size="12" font-weight="400" text-anchor="start">-1.08</text>
+<text x="976" y="492" font-size="12" font-weight="400" text-anchor="end">0.00</text>
+<text x="1046" y="492" font-size="12" font-weight="700" text-anchor="end">Mean</text>
+<text x="577" y="522" font-size="14" font-weight="700" text-anchor="start">GAE</text>
+<text x="636" y="522" font-size="14" font-weight="400" text-anchor="start">initial</text>
+<text x="1047" y="522" font-size="14" font-weight="700" text-anchor="end">-0.57</text>
+<path d="M716 517h260" stroke="#d7e0e1"/>
+<circle cx="838.90" cy="511" r="3.6" fill="#06786f" opacity=".67"><title>Seed 0, -0.569</title></circle>
+<circle cx="835.95" cy="514" r="3.6" fill="#06786f" opacity=".67"><title>Seed 1, -0.581</title></circle>
+<circle cx="836.45" cy="517" r="3.6" fill="#06786f" opacity=".67"><title>Seed 2, -0.579</title></circle>
+<circle cx="840.79" cy="520" r="3.6" fill="#06786f" opacity=".67"><title>Seed 3, -0.561</title></circle>
+<circle cx="842.87" cy="523" r="3.6" fill="#06786f" opacity=".67"><title>Seed 4, -0.553</title></circle>
+<circle cx="843.55" cy="511" r="3.6" fill="#06786f" opacity=".67"><title>Seed 5, -0.550</title></circle>
+<circle cx="846.41" cy="514" r="3.6" fill="#06786f" opacity=".67"><title>Seed 6, -0.538</title></circle>
+<circle cx="836.33" cy="517" r="3.6" fill="#06786f" opacity=".67"><title>Seed 7, -0.580</title></circle>
+<circle cx="828.79" cy="520" r="3.6" fill="#06786f" opacity=".67"><title>Seed 8, -0.611</title></circle>
+<circle cx="837.99" cy="523" r="3.6" fill="#06786f" opacity=".67"><title>Seed 9, -0.573</title></circle>
+<path d="M838.80 506v22" stroke="#132e3b" stroke-width="2.3"/>
+<text x="577" y="556" font-size="14" font-weight="700" text-anchor="start"></text>
+<text x="636" y="556" font-size="14" font-weight="400" text-anchor="start">final</text>
+<text x="1047" y="556" font-size="14" font-weight="700" text-anchor="end">-0.47</text>
+<path d="M716 551h260" stroke="#d7e0e1"/>
+<circle cx="853.31" cy="545" r="3.6" fill="#06786f" opacity=".67"><title>Seed 0, -0.509</title></circle>
+<circle cx="716.00" cy="548" r="3.6" fill="#06786f" opacity=".67"><title>Seed 1, -1.079</title></circle>
+<circle cx="958.34" cy="551" r="3.6" fill="#06786f" opacity=".67"><title>Seed 2, -0.073</title></circle>
+<circle cx="892.22" cy="554" r="3.6" fill="#06786f" opacity=".67"><title>Seed 3, -0.348</title></circle>
+<circle cx="766.05" cy="557" r="3.6" fill="#06786f" opacity=".67"><title>Seed 4, -0.871</title></circle>
+<circle cx="865.96" cy="545" r="3.6" fill="#06786f" opacity=".67"><title>Seed 5, -0.457</title></circle>
+<circle cx="897.83" cy="548" r="3.6" fill="#06786f" opacity=".67"><title>Seed 6, -0.324</title></circle>
+<circle cx="856.49" cy="551" r="3.6" fill="#06786f" opacity=".67"><title>Seed 7, -0.496</title></circle>
+<circle cx="932.35" cy="554" r="3.6" fill="#06786f" opacity=".67"><title>Seed 8, -0.181</title></circle>
+<circle cx="882.58" cy="557" r="3.6" fill="#06786f" opacity=".67"><title>Seed 9, -0.388</title></circle>
+<path d="M862.11 540v22" stroke="#132e3b" stroke-width="2.3"/>
+<text x="577" y="590" font-size="14" font-weight="700" text-anchor="start"></text>
+<text x="636" y="590" font-size="14" font-weight="400" text-anchor="start">selected</text>
+<text x="1047" y="590" font-size="14" font-weight="700" text-anchor="end">-0.54</text>
+<path d="M716 585h260" stroke="#d7e0e1"/>
+<circle cx="853.31" cy="579" r="3.6" fill="#06786f" opacity=".67"><title>Seed 0, -0.509</title></circle>
+<circle cx="882.08" cy="582" r="3.6" fill="#06786f" opacity=".67"><title>Seed 1, -0.390</title></circle>
+<circle cx="776.30" cy="585" r="3.6" fill="#06786f" opacity=".67"><title>Seed 2, -0.829</title></circle>
+<circle cx="892.22" cy="588" r="3.6" fill="#06786f" opacity=".67"><title>Seed 3, -0.348</title></circle>
+<circle cx="836.35" cy="591" r="3.6" fill="#06786f" opacity=".67"><title>Seed 4, -0.580</title></circle>
+<circle cx="865.96" cy="579" r="3.6" fill="#06786f" opacity=".67"><title>Seed 5, -0.457</title></circle>
+<circle cx="897.83" cy="582" r="3.6" fill="#06786f" opacity=".67"><title>Seed 6, -0.324</title></circle>
+<circle cx="789.90" cy="585" r="3.6" fill="#06786f" opacity=".67"><title>Seed 7, -0.772</title></circle>
+<circle cx="778.42" cy="588" r="3.6" fill="#06786f" opacity=".67"><title>Seed 8, -0.820</title></circle>
+<circle cx="882.58" cy="591" r="3.6" fill="#06786f" opacity=".67"><title>Seed 9, -0.388</title></circle>
+<path d="M845.50 574v22" stroke="#132e3b" stroke-width="2.3"/>
+<text x="577" y="635" font-size="14" font-weight="700" text-anchor="start">Direct</text>
+<text x="636" y="635" font-size="14" font-weight="400" text-anchor="start">initial</text>
+<text x="1047" y="635" font-size="14" font-weight="700" text-anchor="end">-0.29</text>
+<path d="M716 630h260" stroke="#d7e0e1"/>
+<circle cx="913.70" cy="624" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 0, -0.259</title></circle>
+<circle cx="897.66" cy="627" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 1, -0.325</title></circle>
+<circle cx="900.37" cy="630" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 2, -0.314</title></circle>
+<circle cx="906.21" cy="633" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 3, -0.290</title></circle>
+<circle cx="913.99" cy="636" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 4, -0.257</title></circle>
+<circle cx="907.55" cy="624" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 5, -0.284</title></circle>
+<circle cx="915.91" cy="627" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 6, -0.249</title></circle>
+<circle cx="900.44" cy="630" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 7, -0.314</title></circle>
+<circle cx="908.97" cy="633" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 8, -0.278</title></circle>
+<circle cx="906.81" cy="636" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 9, -0.287</title></circle>
+<path d="M907.16 619v22" stroke="#132e3b" stroke-width="2.3"/>
+<text x="577" y="669" font-size="14" font-weight="700" text-anchor="start"></text>
+<text x="636" y="669" font-size="14" font-weight="400" text-anchor="start">final</text>
+<text x="1047" y="669" font-size="14" font-weight="700" text-anchor="end">-0.29</text>
+<path d="M716 664h260" stroke="#d7e0e1"/>
+<circle cx="921.50" cy="658" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 0, -0.226</title></circle>
+<circle cx="906.06" cy="661" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 1, -0.290</title></circle>
+<circle cx="900.07" cy="664" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 2, -0.315</title></circle>
+<circle cx="881.69" cy="667" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 3, -0.391</title></circle>
+<circle cx="899.35" cy="670" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 4, -0.318</title></circle>
+<circle cx="915.39" cy="658" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 5, -0.252</title></circle>
+<circle cx="912.49" cy="661" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 6, -0.264</title></circle>
+<circle cx="903.77" cy="664" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 7, -0.300</title></circle>
+<circle cx="913.05" cy="667" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 8, -0.261</title></circle>
+<circle cx="905.49" cy="670" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 9, -0.293</title></circle>
+<path d="M905.89 653v22" stroke="#132e3b" stroke-width="2.3"/>
+<text x="577" y="703" font-size="14" font-weight="700" text-anchor="start"></text>
+<text x="636" y="703" font-size="14" font-weight="400" text-anchor="start">selected</text>
+<text x="1047" y="703" font-size="14" font-weight="700" text-anchor="end">-0.30</text>
+<path d="M716 698h260" stroke="#d7e0e1"/>
+<circle cx="910.95" cy="692" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 0, -0.270</title></circle>
+<circle cx="903.20" cy="695" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 1, -0.302</title></circle>
+<circle cx="900.07" cy="698" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 2, -0.315</title></circle>
+<circle cx="878.82" cy="701" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 3, -0.403</title></circle>
+<circle cx="899.35" cy="704" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 4, -0.318</title></circle>
+<circle cx="904.83" cy="692" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 5, -0.295</title></circle>
+<circle cx="918.22" cy="695" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 6, -0.240</title></circle>
+<circle cx="903.77" cy="698" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 7, -0.300</title></circle>
+<circle cx="913.01" cy="701" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 8, -0.261</title></circle>
+<circle cx="905.49" cy="704" r="3.6" fill="#8641ae" opacity=".67"><title>Seed 9, -0.293</title></circle>
+<path d="M903.77 687v22" stroke="#132e3b" stroke-width="2.3"/>
+<text x="34" y="789" font-size="15" font-weight="400" text-anchor="start">Selected models use validation costs and returns. GUARD runs cover 8,000 training steps per seed.</text>
+</g></svg>

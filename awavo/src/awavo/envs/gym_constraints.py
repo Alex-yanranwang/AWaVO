@@ -1,20 +1,28 @@
-from __future__ import annotations
+"""Appendix E.2 and Xu et al. (2021), supplement A. Angles are radians."""
 import numpy as np
 
-def cartpole_cost(obs, action_idx: int, reward: float, next_obs, done: bool) -> np.ndarray:
-    """Synthetic constraint cost for CartPole.
+BANDS = ((-2.4, -2.2), (-1.3, -1.1), (-.1, .1), (1.1, 1.3), (2.2, 2.4))
+ANGLE = np.deg2rad(6)
 
-    cost = 1 if action == 1 else 0 (action-energy proxy)
-    You can replace this with a task-specific safety cost.
-    """
-    return np.array([float(action_idx == 1)], dtype=np.float32)
 
-def acrobot_cost(obs, action_idx: int, reward: float, next_obs, done: bool) -> np.ndarray:
-    """Synthetic constraint cost for Acrobot.
+def cartpole_cost(obs, action_idx, reward, next_obs, done, info=None):
+    x, _, theta, _ = next_obs
+    # Cast the endpoints to the observation dtype for closed intervals.
+    x = np.float32(x)
+    return np.array([any(lo <= x <= hi for lo, hi in FLOAT_BANDS),
+                     abs(theta) > np.float32(ANGLE)], dtype=np.float32)
 
-    cost = 1 if action changes direction sharply (proxy for wear/energy).
-    Since this function doesn't know previous action, the wrapper provides prev_action via obs[...]
-    In this minimal version we approximate using action magnitude:
-      actions are {0,1,2} -> cost proportional to |a-1|
-    """
-    return np.array([abs(float(action_idx) - 1.0)], dtype=np.float32)
+
+FLOAT_BANDS = np.asarray(BANDS, dtype=np.float32).tolist()
+
+
+def acrobot_cost(obs, action_idx, reward, next_obs, done, info=None):
+    # Acrobot actions {0, 1, 2} apply {-1, 0, +1} Nm. Test velocity
+    # before applying the torque, not the response after integration.
+    return np.asarray([action_idx == 2 and obs[4] > 0,
+                       action_idx == 2 and obs[5] > 0], dtype=np.float32)
+
+
+def height(s):
+    c1, s1, c2, s2 = s[:4]
+    return -c1 - (c1 * c2 - s1 * s2)

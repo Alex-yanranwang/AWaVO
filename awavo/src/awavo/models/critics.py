@@ -1,41 +1,24 @@
-from __future__ import annotations
-from typing import Dict, Tuple
+"""Distribution of reward and each cost, conditional on state and action."""
 import torch
-import torch.nn as nn
+from torch import nn
+
 
 class QuantileCritic(nn.Module):
-    """Quantile critics for reward and multiple constraints.
-
-    Input: concat([obs, action_rep])
-      - continuous: action_rep = action vector
-      - discrete: action_rep = one-hot
-    Output:
-      - reward quantiles: (B, N)
-      - constraint quantiles: (B, C, N)
-    """
-    def __init__(self, obs_dim: int, act_rep_dim: int, num_constraints: int, hidden: int = 256, n_quantiles: int = 32):
+    def __init__(self, obs_dim, actions, constraints, n_quantiles=20, hidden=128):
         super().__init__()
-        self.n_quantiles = n_quantiles
-        self.num_constraints = num_constraints
-        in_dim = obs_dim + act_rep_dim
+        self.heads = 1 + constraints
+        self.n = n_quantiles
+        self.net = nn.Sequential(nn.Linear(obs_dim + actions, hidden), nn.ReLU(),
+                                 nn.Linear(hidden, hidden), nn.ReLU(),
+                                 nn.Dropout(.05), nn.Linear(hidden, self.heads * self.n))
 
-        self.net = nn.Sequential(
-            nn.Linear(in_dim, hidden), nn.ReLU(),
-            nn.Linear(hidden, hidden), nn.ReLU(),
-        )
-        self.head_r = nn.Linear(hidden, n_quantiles)
-        self.head_g = nn.Linear(hidden, num_constraints * n_quantiles)
+    def forward(self, states, actions):
+        z = self.net(torch.cat([states, actions], dim=-1))
+        return z.unflatten(-1, (self.heads, self.n))
 
-    def forward(self, s: torch.Tensor, a_rep: torch.Tensor) -> Dict[str, torch.Tensor]:
-        x = torch.cat([s, a_rep], dim=-1)
-        h = self.net(x)
-        qr = self.head_r(h)
-        qg = self.head_g(h).view(-1, self.num_constraints, self.n_quantiles)
-        return {"qr": qr, "qg": qg}
-
-    @torch.no_grad()
-    def mean_values(self, s: torch.Tensor, a_rep: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
-        out = self.forward(s, a_rep)
-        jr = out["qr"].mean(dim=-1)    # (B,)
-        jg = out["qg"].mean(dim=-1)    # (B,C)
-        return jr, jg
+    def posterior_atoms(self, states, actions, samples=4):
+        """Shared dropout masks sample last-layer weights from p_D(theta)."""
+        h = self.net[:-2](torch.cat([states, actions], dim=-1))
+        mask = torch.nn.functional.dropout(h.new_ones(samples, h.size(-1)), self.net[-2].p)
+        z = self.net[-1](h.unsqueeze(-2) * mask)
+        return z.unflatten(-1, (self.heads, self.n)).transpose(-3, -2).flatten(-2)

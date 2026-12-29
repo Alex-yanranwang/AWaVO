@@ -3,7 +3,10 @@ __pycache__/
 *.pyc
 runs/
 checkpoints/
-dist/
+/dist/
 build/
 *.egg-info/
 .DS_Store
+
+/guard-runtime/
+.pytest_cache/
